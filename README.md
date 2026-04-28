@@ -1,10 +1,10 @@
 ## Overview
 
-Performance marketing on Meta platforms (Facebook and Instagram) relies on advertising creatives as the primary growth driver, but the production of new creatives is mostly an intuition-based process. At scale, hundreds of creative ideas are considered each planning cycle, and the existing evaluation framework does not match that volume — leading to missed growth opportunities, inefficient budget utilisation, and inconsistent decisions across teams.
+Performance marketing on Meta platforms (Facebook and Instagram) relies on advertising creatives as the primary growth driver, but the production of new creatives is mostly an intuition-based process. At scale, hundreds of creative ideas are considered each planning cycle, and the existing evaluation framework does not match that volume.That leads to missed growth opportunities, inefficient budget utilisation, and inconsistent decisions across teams.
 
-This work develops and validates an **explainable pre-launch ranking tool** on a dataset of **27,573 creatives** delivered through Meta Business Suite by a fashion subscription e-commerce product over twenty months. The task is formulated as a **ranking problem** evaluated under a **rolling bi-weekly backtest** that mirrors the team's planning cadence, with **Precision@K** as the primary metric.
+This work develops and validates an **explainable pre-launch ranking tool** on a dataset of **27573 creatives** delivered through Meta Business Suite by a fashion subscription e-commerce product. The task is formulated as a **ranking problem** evaluated under a **rolling bi-weekly backtest** that mirrors the team's planning cadence, with **Precision@K** as the primary metric.
 
-After benchmarking five model families across three imbalance-handling strategies and Optuna-tuning the finalists, an L2-regularised logistic regression with Bloom-filter feature selection reaches **Precision@100 = 0.245** — a **2.9× lift over random ordering** and roughly a **3× improvement over the team's intuition-driven prioritisation**.
+After benchmarking five model families across three imbalance-handling strategies and Optuna-tuning the finalists, an L2-regularised logistic regression with Bloom-filter feature selection reaches **Precision@100 = 0.245**, a **2.9× lift over random ordering** and roughly a **3× improvement over the team's intuition-driven prioritisation**.
 
 The selected model is deployed as a **Streamlit application** with three functions: `rank`, `explain` (per-creative SHAP waterfall), and `suggest` (cost-adjusted single-attribute recommendation).
 
@@ -68,9 +68,9 @@ date_designerInitials_format_headline_grid_cta_conception_topic_id_language_resi
 
 The experiments are organised as standalone Jupyter notebooks. Run them in this order:
 
-1. `data_prep.ipynb` — produces the cleaned dataset.
-2. `ex1_baseline.ipynb` — runs the 13-combination benchmark. Includes bi-weekly indexing and cold-start handling experiments.
-3. `ex2_pareto.ipynb` (threshold exsperiment) and `ex2_1_lasso.ipynb`(lasso experiment) — feature-encoding and parameter hypertuning experiments.
-4. `ex5_tool_prototype.ipynb` — fits the final model and exports artifacts consumed by the Streamlit app.
+1. `data_prep.ipynb` - produces the cleaned dataset.
+2. `ex1_baseline.ipynb` - runs the 13-combination benchmark. Includes bi-weekly indexing and cold-start handling experiments.
+3. `ex2_pareto.ipynb` (threshold exsperiment) and `ex2_1_lasso.ipynb`(lasso experiment) - feature-encoding and parameter hypertuning experiments.
+4. `ex5_tool_prototype.ipynb` - fits the final model and exports artifacts consumed by the Streamlit app.
 
 The dataset itself is **not** included in this repository for confidentiality reasons.
