@@ -1,0 +1,70 @@
+{
+  "LogReg | No correction | thr=15": {
+    "model": "LogReg",
+    "strategy": "No correction",
+    "chosen_thr": "15",
+    "best_params": {
+      "C": 0.010514141925502075
+    },
+    "tuned_val_p100": 0.27,
+    "tuned_test_p100": 0.18
+  },
+  "RandomForest | Class-weight | thr=40": {
+    "model": "RandomForest",
+    "strategy": "Class-weight",
+    "chosen_thr": "40",
+    "best_params": {
+      "n_estimators": 750,
+      "max_depth": 3,
+      "min_samples_split": 20
+    },
+    "tuned_val_p100": 0.42,
+    "tuned_test_p100": 0.19
+  },
+  "XGBoost | No correction | thr=40": {
+    "model": "XGBoost",
+    "strategy": "No correction",
+    "chosen_thr": "40",
+    "best_params": {
+      "n_estimators": 650,
+      "learning_rate": 0.0332405582609334,
+      "max_depth": 7,
+      "subsample": 0.705193270113216,
+      "colsample_bytree": 0.7603588239996525,
+      "min_child_weight": 3,
+      "reg_alpha": 0.06414655315032824,
+      "reg_lambda": 0.8961761225226254
+    },
+    "tuned_val_p100": 0.34,
+    "tuned_test_p100": 0.14
+  },
+  "ExtraTrees | Class-weight | thr=40": {
+    "model": "ExtraTrees",
+    "strategy": "Class-weight",
+    "chosen_thr": "40",
+    "best_params": {
+      "n_estimators": 850,
+      "max_depth": 4,
+      "min_samples_split": 8
+    },
+    "tuned_val_p100": 0.42,
+    "tuned_test_p100": 0.17
+  },
+  "LightGBM | Class-weight | thr=40": {
+    "model": "LightGBM",
+    "strategy": "Class-weight",
+    "chosen_thr": "40",
+    "best_params": {
+      "n_estimators": 350,
+      "learning_rate": 0.06333268775321842,
+      "num_leaves": 48,
+      "min_child_samples": 82,
+      "subsample": 0.5372753218398854,
+      "colsample_bytree": 0.9934434683002586,
+      "reg_alpha": 1.2273800987852967,
+      "reg_lambda": 0.0062353771356731605
+    },
+    "tuned_val_p100": 0.36,
+    "tuned_test_p100": 0.2
+  }
+}
